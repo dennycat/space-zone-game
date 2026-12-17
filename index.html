@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPACE ZONE — Enter the Otherworld</title>
+  <meta name="description" content="SPACE ZONE is a dark sci-fi survival action game. A Philadelphia Experiment gone wrong, a funnel in the sky and a world that hunts you.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400&family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="stars"></canvas>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header class="nav" id="nav">
+    <a class="logo" href="#top"><img src="assets/img/logo.webp" alt="SPACE ZONE"></a>
+    <div class="lang" id="lang">
+      <button data-lang="en" class="active">EN</button>
+      <button data-lang="uk">UA</button>
+      <button data-lang="pl">PL</button>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+    <nav id="menu">
+      <a href="#story" data-i18n="nav.story">Story</a>
+      <a href="#arsenal" data-i18n="nav.arsenal">Arsenal</a>
+      <a href="#bestiary" data-i18n="nav.bestiary">Bestiary</a>
+      <a class="nav-classified" href="#classified" data-i18n="nav.classified">Classified</a>
+      <a href="#media" data-i18n="nav.media">Media</a>
+      <a href="#devlog" data-i18n="nav.devlog">Devlog</a>
+      <a href="#roadmap" data-i18n="nav.roadmap">Roadmap</a>
+      <a class="btn btn-small" href="#contact" data-i18n="nav.follow">Follow</a>
+    </nav>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="top">
+    <div class="hero-bg" id="heroBg"></div>
+    <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" data-src="assets/video/hero.mp4"></video>
+    <div class="flash" id="flash"></div>
+    <div class="hero-content">
+      <p class="tag" data-i18n="hero.tag">// SIGNAL DETECTED · SECTOR 0</p>
+      <h1 class="title"><img src="assets/img/logo.webp" alt="SPACE ZONE"></h1>
+      <p class="subtitle" data-i18n="hero.sub">They opened a door to the otherworld.<br>Something was waiting on the other side.</p>
+      <div class="actions">
+        <a class="btn" href="#media" data-i18n="hero.watch">Watch gameplay</a>
+        <a class="btn btn-ghost" href="#story" data-i18n="hero.discover">Discover the story</a>
+      </div>
+    </div>
+    <div class="hud hud-left" data-i18n="hud.left">LAT 39.9526 N<br>LON 75.1652 W<br>FUNNEL: UNSTABLE</div>
+    <div class="hud hud-right" data-i18n="hud.right">SUIT: DAMAGED<br>O2 71%<br>LIFE SIGNS: 1</div>
+    <a class="scroll" href="#story" aria-label="Scroll down"><span></span></a>
+  </section>
+
+  <!-- ===================== STORY ===================== -->
+  <section class="section" id="story">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="eyebrow" data-i18n="story.eyebrow">01 / Story</p>
+        <h2 data-i18n="story.title">The experiment worked</h2>
+        <p data-i18n="story.p1">Decades after the Philadelphia Experiment, scientists repeated it to find out where the ship had gone. A funnel tore open in the sky, above Earth and above a world no map has ever shown.</p>
+        <p data-i18n="story.p2">Squads went through. Most never came back. Now it is your turn: your ship broke in two, your crew is gone, your suit is failing, and the desert around you is moving.</p>
+        <blockquote data-i18n="story.quote">Find the one you lost. Find the cure. Find a way home.</blockquote>
+      </div>
+      <div class="frame reveal">
+        <img src="assets/img/gallery/burning-house.webp" alt="A burning house alone in the dark desert">
+        <span class="frame-label" data-i18n="story.cam">REC · FIELD CAM 04</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ARSENAL ===================== -->
+  <section class="section" id="arsenal">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow" data-i18n="arsenal.eyebrow">02 / Arsenal</p>
+        <h2 data-i18n="arsenal.title">Freeze it. Melt it. Burn it.</h2>
+      </div>
+      <div class="grid grid-3">
+        <article class="card reveal">
+          <img src="assets/img/weapons/electro-sphere.webp" alt="">
+          <h3 data-i18n="w1.name">Electro Sphere</h3>
+          <p data-i18n="w1.text">Arcs into the air, calls down lightning and tears through anything below.</p>
+        </article>
+        <article class="card reveal">
+          <img src="assets/img/weapons/ice-capsule.webp" alt="">
+          <h3 data-i18n="w2.name">Ice Capsule</h3>
+          <p data-i18n="w2.text">Freezes creatures solid. Three hits later they shatter into pieces.</p>
+        </article>
+        <article class="card reveal">
+          <img src="assets/img/weapons/plasma-capsule.webp" alt="">
+          <h3 data-i18n="w3.name">Plasma Capsule</h3>
+          <p data-i18n="w3.text">An acid grenade that leaves a boiling puddle. A direct hit melts the target.</p>
+        </article>
+        <article class="card reveal">
+          <img src="assets/img/weapons/cube-grenade.webp" alt="">
+          <h3 data-i18n="w4.name">Cube Grenade</h3>
+          <p data-i18n="w4.text">Curve it over dunes and around walls, right into the middle of the pack.</p>
+        </article>
+        <article class="card reveal">
+          <img src="assets/img/weapons/plasma-gun.webp" alt="">
+          <h3 data-i18n="w5.name">Plasma Gun</h3>
+          <p data-i18n="w5.text">A heavy jet of plasma. When the capsule runs dry, refill it from what you killed.</p>
+        </article>
+        <article class="card reveal">
+          <img src="assets/img/weapons/freezer.webp" alt="">
+          <h3 data-i18n="w6.name">Freezer</h3>
+          <p data-i18n="w6.text">An ice beam rifle that raises fields of spikes and puts out living fire.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== BESTIARY ===================== -->
+  <section class="section" id="bestiary">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow" data-i18n="bestiary.eyebrow">03 / Bestiary</p>
+        <h2 data-i18n="bestiary.title">You are not the top of the food chain</h2>
+      </div>
+      <!-- To add a creature: copy a button and point data-sprite to a 6x4 sheet of 24 turntable frames -->
+      <div class="bestiary reveal">
+        <div class="viewer" id="viewer">
+          <div class="model" id="model"></div>
+          <span class="viewer-hint" data-i18n="bestiary.hint">⟵ drag to rotate ⟶</span>
+        </div>
+        <div class="beasts">
+          <button class="beast active" data-sprite="assets/img/bestiary/spiders.webp">
+            <span class="num">001</span>
+            <span class="info"><strong data-i18n="b1.name">Spiders</strong><span data-i18n="b1.text">They travel in herds, nest in forests and wrap their prey in web. Lure a ghost to them and watch.</span></span>
+            <span class="threat"><span data-i18n="threat">Threat</span> <b>■■■□□</b></span>
+          </button>
+          <button class="beast" data-sprite="assets/img/bestiary/ghosts.webp">
+            <span class="num">002</span>
+            <span class="info"><strong data-i18n="b2.name">Ghosts</strong><span data-i18n="b2.text">Soft, glowing and always hungry. They can swallow a spider whole.</span></span>
+            <span class="threat"><span data-i18n="threat">Threat</span> <b>■■■□□</b></span>
+          </button>
+          <button class="beast" data-sprite="assets/img/bestiary/bats.webp">
+            <span class="num">003</span>
+            <span class="info"><strong data-i18n="b3.name">Bats</strong><span data-i18n="b3.text">Colonies sleep on the ruins. One loud mistake wakes all of them.</span></span>
+            <span class="threat"><span data-i18n="threat">Threat</span> <b>■■□□□</b></span>
+          </button>
+          <button class="beast" data-sprite="assets/img/bestiary/burning-verity.webp">
+            <span class="num">004</span>
+            <span class="info"><strong data-i18n="b4.name">Burning Verity</strong><span data-i18n="b4.text">They wait in the windows of burning houses. Once they notice you, they come out on all fours.</span></span>
+            <span class="threat"><span data-i18n="threat">Threat</span> <b>■■■■□</b></span>
+          </button>
+          <button class="beast" data-sprite="assets/img/bestiary/black-verity.webp">
+            <span class="num">005</span>
+            <span class="info"><strong data-i18n="b5.name">Black Verity</strong><span data-i18n="b5.text">A hunter that scans the dark for you, builds its own weapons and does not give up.</span></span>
+            <span class="threat"><span data-i18n="threat">Threat</span> <b>■■■■■</b></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CLASSIFIED ===================== -->
+  <section class="section classified" id="classified">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow" data-i18n="cl.eyebrow">?? / Classified</p>
+        <h2 data-i18n="cl.title">Classified</h2>
+        <p class="note" data-i18n="cl.note">Files the expedition cannot explain.</p>
+      </div>
+      <article class="dossier reveal">
+        <div class="dossier-shot">
+          <img src="assets/img/classified-black-verity.webp" alt="Black Verity after mutation" loading="lazy">
+          <span class="dossier-stamp" data-i18n="cl.stamp">Do not predict</span>
+        </div>
+        <div class="dossier-body">
+          <div class="unknown">
+            <canvas id="unknownIcon" width="240" height="240" aria-hidden="true"></canvas>
+            <div>
+              <b data-i18n="cl.badge">Unknown development</b>
+              <span data-i18n="cl.badgeText">This mark means that we ourselves do not know how it will behave. It has no fixed shape. You will never see the same one twice.</span>
+            </div>
+          </div>
+          <p class="dossier-id" data-i18n="cl.id">FILE 000 · ENTITY</p>
+          <h3 data-i18n="cl.name">Black Verity</h3>
+          <p data-i18n="cl.p1">It is not an animal, not a ghost and not a legend. It is another form of life, from outside our world, and it does not yield to understanding. It lives its own life. It mutates. It evolves.</p>
+          <p data-i18n="cl.p2">We did not write its behaviour. That was handed over to a non-human intelligence, which develops it at its own discretion and does not ask us first. We can call it with a key. We can correct how it looks. Everything else belongs to it.</p>
+          <dl class="traits">
+            <dt data-i18n="cl.k1">Origin</dt><dd data-i18n="cl.v1">Outside the known world</dd>
+            <dt data-i18n="cl.k2">Anatomy</dt><dd data-i18n="cl.v2">Unstable. Limbs, jaws and eyes appear where it needs them</dd>
+            <dt data-i18n="cl.k3">Behaviour model</dt><dd data-i18n="cl.v3">Not found</dd>
+            <dt data-i18n="cl.k4">Predictability</dt><dd class="red" data-i18n="cl.v4">0%</dd>
+            <dt data-i18n="cl.k5">Mimicry</dt><dd data-i18n="cl.v5">Confirmed. It has worn the face of our own operator</dd>
+            <dt data-i18n="cl.k6">Under our control</dt><dd data-i18n="cl.v6">Appearance only</dd>
+            <dt data-i18n="cl.k7">Intent</dt><dd data-i18n="cl.v7"><i class="bar"></i></dd>
+          </dl>
+          <blockquote data-i18n="cl.quote">Crew note, last entry: “If you think you saw it at the edge of your vision, do not turn around to check. It remembers that you checked.”</blockquote>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== MEDIA ===================== -->
+  <section class="section" id="media">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow" data-i18n="media.eyebrow">04 / Media</p>
+        <h2 data-i18n="media.title">Straight from the zone</h2>
+        <p class="note" data-i18n="media.note">In-game footage, work in progress.</p>
+      </div>
+      <div class="gallery">
+        <figure class="shot wide reveal"><img src="assets/img/gallery/verity-spider.webp" alt="Burning Verity crawling at the player" loading="lazy"><figcaption data-i18n="m1">Burning Verity</figcaption></figure>
+        <figure class="shot reveal"><img src="assets/img/gallery/tornado.webp" alt="Electric tornado in the desert" loading="lazy"><figcaption data-i18n="m2">Electric tornado</figcaption></figure>
+        <figure class="shot reveal"><img src="assets/img/gallery/ice-trap.webp" alt="Creature caught in an ice trap" loading="lazy"><figcaption data-i18n="m3">Ice trap</figcaption></figure>
+        <figure class="shot reveal"><img src="assets/img/gallery/lightning.webp" alt="Lightning striking creatures" loading="lazy"><figcaption data-i18n="m4">Storm strike</figcaption></figure>
+        <figure class="shot reveal"><img src="assets/img/gallery/ice-path.webp" alt="Ice spikes and fire across the ground" loading="lazy"><figcaption data-i18n="m5">Ice against fire</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DEVLOG ===================== -->
+  <section class="section" id="devlog">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow" data-i18n="devlog.eyebrow">05 / Devlog</p>
+        <h2 data-i18n="devlog.title">44 days in the zone</h2>
+        <p class="note" data-i18n="devlog.note">How the world was built, day by day.</p>
+      </div>
+      <div class="stats reveal">
+        <div><b>44</b><span data-i18n="stat.days">days of work</span></div>
+        <div><b>130+</b><span data-i18n="stat.commits">commits</span></div>
+        <div><b>200+</b><span data-i18n="stat.hours">hours</span></div>
+      </div>
+      <!-- New entry = copy one <li> -->
+      <ol class="log">
+        <li class="reveal"><time data-i18n="log1.date">DAY 01 · Oct 24</time><h3 data-i18n="log1.title">First spark</h3><p data-i18n="log1.text">An unfinished attack module moves to Unity 6. The first lightning falls from the sky.</p></li>
+        <li class="reveal"><time data-i18n="log2.date">DAY 03 · Oct 28</time><h3 data-i18n="log2.title">Something with eight legs</h3><p data-i18n="log2.text">The first spider: modelled, rigged, and taught to crawl over any wall, jump and weave webs.</p></li>
+        <li class="reveal"><time data-i18n="log3.date">DAY 07 · Nov 01</time><h3 data-i18n="log3.title">Jelly has teeth</h3><p data-i18n="log3.text">A green ghost made of jelly arrives. A day later it learns to burst. Two days later, to eat spiders.</p></li>
+        <li class="reveal"><time data-i18n="log4.date">DAY 12 · Nov 06</time><h3 data-i18n="log4.title">In your pocket</h3><p data-i18n="log4.text">The first Android build runs on a real phone. A shop opens next to the spawn point.</p></li>
+        <li class="reveal"><time data-i18n="log5.date">DAY 19 · Nov 15</time><h3 data-i18n="log5.title">The forest dies</h3><p data-i18n="log5.text">70% of the trees lose their leaves. An abandoned building rises over the streets, and the bats move in.</p></li>
+        <li class="reveal"><time data-i18n="log6.date">DAY 25 · Nov 23</time><h3 data-i18n="log6.title">Acid</h3><p data-i18n="log6.text">Plasma capsules and the plasma gun. The arsenal starts fighting back.</p></li>
+        <li class="reveal"><time data-i18n="log7.date">DAY 33 · Dec 02</time><h3 data-i18n="log7.title">House on fire</h3><p data-i18n="log7.text">A building burns in the dark. Charred figures stand in its windows. Then they climb out.</p></li>
+        <li class="reveal"><time data-i18n="log8.date">DAY 39 · Dec 08</time><h3 data-i18n="log8.title">The queen</h3><p data-i18n="log8.text">A spider lair opens in the forest, with a living queen and her guards.</p></li>
+        <li class="reveal"><time data-i18n="log9.date">DAY 42 · Dec 11</time><h3 data-i18n="log9.title">Thunder</h3><p data-i18n="log9.text">Storms set trees on fire and kill the street lamps. The suit helmet gets its glass HUD.</p></li>
+        <li class="reveal"><time data-i18n="log10.date">DAY 43 · Dec 12</time><h3 data-i18n="log10.title">The hunter</h3><p data-i18n="log10.text">Black Verity walks in. And someone starts running nuclear tests over the city.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== ROADMAP ===================== -->
+  <section class="section" id="roadmap">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow" data-i18n="road.eyebrow">06 / Roadmap</p>
+        <h2 data-i18n="road.title">Mission log</h2>
+      </div>
+      <ol class="timeline">
+        <li class="done reveal"><h3 data-i18n="r1.title">Combat &amp; arsenal</h3><p data-i18n="r1.text">Six weapons, shop drone, backpack, souls economy.</p><span data-i18n="r1.state">Online</span></li>
+        <li class="now reveal"><h3 data-i18n="r2.title">Living world</h3><p data-i18n="r2.text">Creatures that hunt each other, migrate and react to storms, fire and blasts.</p><span data-i18n="r2.state">In progress</span></li>
+        <li class="reveal"><h3 data-i18n="r3.title">Missions</h3><p data-i18n="r3.text">Supply containers, drone repair, contracts from Earth, base building.</p><span data-i18n="planned">Planned</span></li>
+        <li class="reveal"><h3 data-i18n="r4.title">Full story</h3><p data-i18n="r4.text">From the crash in the desert to the heart of the otherworld.</p><span data-i18n="planned">Planned</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section class="section cta" id="contact">
+    <div class="wrap reveal">
+      <p class="eyebrow" data-i18n="cta.eyebrow">07 / Transmission</p>
+      <h2 data-i18n="cta.title">Join the expedition</h2>
+      <p data-i18n="cta.text">Follow the development of SPACE ZONE. Coming to PC and Android.</p>
+      <!-- Replace # with your real links -->
+      <div class="actions">
+        <a class="btn" href="#">YouTube</a>
+        <a class="btn" href="#">TikTok</a>
+        <a class="btn" href="#">Telegram</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>© 2026 SPACE ZONE</span>
+    <span data-i18n="footer.end">// END OF TRANSMISSION</span>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden><img alt=""><button aria-label="Close">×</button></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

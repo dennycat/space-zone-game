@@ -1,0 +1,186 @@
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Sections fade in when they scroll into view.
+if ('IntersectionObserver' in window && !calm) {
+  document.documentElement.classList.add('js');
+  const seen = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add('in');
+      seen.unobserve(e.target);
+    }
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => seen.observe(el));
+}
+
+// Header background + hero parallax.
+const nav = document.getElementById('nav');
+const heroBg = document.getElementById('heroBg');
+const onScroll = () => {
+  nav.classList.toggle('solid', scrollY > 40);
+  if (!calm && scrollY < innerHeight * 1.2) heroBg.style.setProperty('--parallax', scrollY * 0.25 + 'px');
+};
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// Mobile menu.
+const menu = document.getElementById('menu');
+document.getElementById('burger').addEventListener('click', () => menu.classList.toggle('open'));
+menu.addEventListener('click', e => { if (e.target.closest('a')) menu.classList.remove('open'); });
+
+// Random lightning over the hero.
+const flash = document.getElementById('flash');
+function strike() {
+  if (!document.hidden && scrollY < innerHeight) {
+    flash.style.setProperty('--fx', 15 + Math.random() * 70 + '%');
+    flash.classList.remove('on');
+    void flash.offsetWidth;
+    flash.classList.add('on');
+  }
+  setTimeout(strike, 2500 + Math.random() * 6000);
+}
+if (!calm) setTimeout(strike, 1500);
+
+// Starfield behind the page.
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+let stars = [];
+function resize() {
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+  stars = Array.from({ length: Math.min(260, innerWidth * innerHeight / 6500) }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: Math.random() * 1.3 + 0.3,
+    v: Math.random() * 0.12 + 0.02,
+    p: Math.random() * Math.PI * 2
+  }));
+  if (calm) draw(0);
+}
+function draw(t) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#bcd6ff';
+  for (const s of stars) {
+    s.y = (s.y + s.v) % canvas.height;
+    ctx.globalAlpha = 0.35 + 0.35 * Math.sin(t / 900 + s.p);
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  if (!calm) requestAnimationFrame(draw);
+}
+addEventListener('resize', resize);
+resize();
+if (!calm) requestAnimationFrame(draw);
+
+// Click a screenshot to see it full screen.
+const box = document.getElementById('lightbox');
+const boxImg = box.querySelector('img');
+document.querySelectorAll('.shot img').forEach(img => {
+  img.parentElement.addEventListener('click', () => {
+    boxImg.src = img.src;
+    boxImg.alt = img.alt;
+    box.hidden = false;
+  });
+});
+box.addEventListener('click', () => { box.hidden = true; });
+addEventListener('keydown', e => { if (e.key === 'Escape') box.hidden = true; });
+
+// Gameplay reel behind the hero. Skipped on phones (traffic) and with reduced motion.
+const reel = document.getElementById('heroVideo');
+if (!calm && innerWidth > 700) {
+  reel.addEventListener('playing', () => reel.classList.add('on'), { once: true });
+  reel.src = reel.dataset.src;
+  reel.play().catch(() => {});
+}
+
+// Bestiary: each creature is a 6x4 sprite sheet with 24 frames of a full turn.
+const viewer = document.getElementById('viewer');
+const model = document.getElementById('model');
+const beasts = document.querySelectorAll('.beast');
+let angle = 0, dragX = null, last = 0;
+function showFrame() {
+  const i = ((Math.floor(angle) % 24) + 24) % 24;
+  model.style.backgroundPosition = (i % 6) * 20 + '% ' + Math.floor(i / 6) * (100 / 3) + '%';
+}
+function select(btn) {
+  beasts.forEach(b => b.classList.toggle('active', b === btn));
+  model.style.backgroundImage = 'url(' + btn.dataset.sprite + ')';
+}
+beasts.forEach(b => b.addEventListener('click', () => select(b)));
+select(beasts[0]);
+viewer.addEventListener('pointerdown', e => { dragX = e.clientX; viewer.setPointerCapture(e.pointerId); });
+viewer.addEventListener('pointermove', e => {
+  if (dragX === null) return;
+  angle -= (e.clientX - dragX) / 12;
+  dragX = e.clientX;
+  showFrame();
+});
+for (const t of ['pointerup', 'pointercancel']) viewer.addEventListener(t, () => { dragX = null; });
+function spin(t) {
+  if (dragX === null) { angle += Math.min(t - last, 100) / 260; showFrame(); }
+  last = t;
+  requestAnimationFrame(spin);
+}
+if (!calm) requestAnimationFrame(spin);
+
+// The mark of an unknown development: a living shape. Its lobes, its speed and its eye are drawn by chance, so it is never the same twice.
+(() => {
+  const icon = document.getElementById('unknownIcon');
+  if (!icon) return;
+  const g = icon.getContext('2d');
+  const R = () => Math.random();
+  const waves = Array.from({ length: 6 }, (_, i) => ({ k: i + 2, a: 0, to: R() * 16 / (1 + i * 0.5), p: R() * 7, v: (R() - 0.5) * 1.6 }));
+  let next = 0, eye = 0, eyeTo = 0, seen = false;
+  function frame(ms) {
+    if (seen || calm) {
+      const t = ms / 1000;
+      if (t > next) {
+        next = t + 0.7 + R() * 2.8;
+        waves.forEach((w, i) => { w.to = R() * 19 / (1 + i * 0.5); w.v = (R() - 0.5) * 2.4; });
+        eyeTo = R() < 0.35 ? 1 : 0;
+      }
+      g.clearRect(0, 0, 240, 240);
+      for (let layer = 2; layer >= 0; layer--) {
+        g.beginPath();
+        for (let n = 0; n <= 120; n++) {
+          const a = n / 120 * Math.PI * 2;
+          let r = 66 + layer * 13;
+          for (const w of waves) r += w.a * Math.sin(w.k * a + w.p + layer * 0.55);
+          g.lineTo(120 + Math.cos(a) * r, 120 + Math.sin(a) * r);
+        }
+        g.closePath();
+        if (layer === 0) { g.fillStyle = '#050102'; g.fill(); }
+        g.strokeStyle = `rgba(255, 75, 62, ${[0.95, 0.35, 0.14][layer]})`;
+        g.lineWidth = layer ? 1.5 : 2.5;
+        g.stroke();
+      }
+      for (const w of waves) { w.a += (w.to - w.a) * 0.03; w.p += w.v * 0.016; }
+      eye += (eyeTo - eye) * 0.06;
+      g.save();
+      g.translate(120, 120);
+      g.globalAlpha = 1 - eye;
+      g.fillStyle = '#ff4b3e';
+      g.font = '700 82px "IBM Plex Mono", monospace';
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.fillText('?', R() < 0.04 ? R() * 10 - 5 : 0, 4);
+      g.globalAlpha = eye;
+      g.strokeStyle = '#ff4b3e';
+      g.lineWidth = 3;
+      g.beginPath();
+      g.ellipse(0, 0, 46, 4 + 24 * eye, 0, 0, Math.PI * 2);
+      g.stroke();
+      g.beginPath();
+      g.ellipse(0, 0, 7, 3 + 19 * eye, 0, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+    }
+    if (!calm) requestAnimationFrame(frame);
+  }
+  if ('IntersectionObserver' in window)
+    new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(icon);
+  else seen = true;
+  if (calm) { waves.forEach(w => w.a = w.to); frame(0); }
+  else requestAnimationFrame(frame);
+})();
