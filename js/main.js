@@ -86,9 +86,9 @@ document.querySelectorAll('.shot img').forEach(img => {
 box.addEventListener('click', () => { box.hidden = true; });
 addEventListener('keydown', e => { if (e.key === 'Escape') box.hidden = true; });
 
-// Gameplay reel behind the hero. Skipped on phones (traffic) and with reduced motion.
+// Gameplay reel behind the hero, on desktop and phones. Skipped with reduced motion.
 const reel = document.getElementById('heroVideo');
-if (!calm && innerWidth > 700) {
+if (!calm) {
   reel.addEventListener('playing', () => reel.classList.add('on'), { once: true });
   reel.src = reel.dataset.src;
   reel.play().catch(() => {});
