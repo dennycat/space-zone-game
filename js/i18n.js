@@ -133,6 +133,7 @@ const TRANSLATIONS = {
     "cta.title": "Приєднуйся до експедиції",
     "cta.text": "Стеж за розробкою SPACE ZONE. Скоро на ПК та Android.",
     "footer.end": "// КІНЕЦЬ ЗВ’ЯЗКУ",
+    "legal.privacy": "Політика конфіденційності",
   },
   pl: {
     "nav.classified": "Utajnione",
@@ -266,6 +267,7 @@ const TRANSLATIONS = {
     "cta.title": "Dołącz do wyprawy",
     "cta.text": "Śledź rozwój SPACE ZONE. Wkrótce na PC i Androida.",
     "footer.end": "// KONIEC TRANSMISJI",
+    "legal.privacy": "Polityka prywatności",
   },
 };
 
