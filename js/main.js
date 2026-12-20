@@ -184,3 +184,37 @@ if (!calm) requestAnimationFrame(spin);
   if (calm) { waves.forEach(w => w.a = w.to); frame(0); }
   else requestAnimationFrame(frame);
 })();
+
+// Gameplay player. Episodes never chain on their own: when one ends, the next is loaded and waits behind the big Play button.
+(() => {
+  const video = document.getElementById('gpVideo');
+  const stage = document.getElementById('gpStage');
+  const list = document.getElementById('gpList');
+  if (!video || !list) return;
+  const clips = [...list.querySelectorAll('.clip')];
+  const num = document.getElementById('gpNum');
+  let index = 0;
+  function show(i, play) {
+    index = (i + clips.length) % clips.length;
+    clips.forEach((c, n) => c.classList.toggle('active', n === index));
+    const c = clips[index];
+    video.poster = c.dataset.poster;
+    video.src = c.dataset.src;
+    video.load();
+    num.textContent = index + 1;
+    // Keep the active episode inside the list without moving the page.
+    const top = c.parentElement.offsetTop, bottom = top + c.offsetHeight;
+    if (top < list.scrollTop) list.scrollTo({ top: top - 6, behavior: 'smooth' });
+    else if (bottom > list.scrollTop + list.clientHeight) list.scrollTo({ top: bottom - list.clientHeight + 6, behavior: 'smooth' });
+    if (play) video.play().catch(() => {});
+  }
+  clips.forEach((c, n) => c.addEventListener('click', () => {
+    if (n === index) { video.paused ? video.play().catch(() => {}) : video.pause(); }
+    else show(n, true);
+  }));
+  document.getElementById('gpBigPlay').addEventListener('click', () => video.play().catch(() => {}));
+  const sync = () => stage.classList.toggle('paused', video.paused);
+  ['play', 'playing', 'pause', 'emptied', 'loadstart'].forEach(e => video.addEventListener(e, sync));
+  video.addEventListener('ended', () => show(index + 1, false));
+  sync();
+})();

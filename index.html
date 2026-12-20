@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400&family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
   <canvas id="stars"></canvas>
@@ -44,13 +44,90 @@
       <h1 class="title"><img src="assets/img/logo.webp" alt="SPACE ZONE"></h1>
       <p class="subtitle" data-i18n="hero.sub">They opened a door to the otherworld.<br>Something was waiting on the other side.</p>
       <div class="actions">
-        <a class="btn" href="#media" data-i18n="hero.watch">Watch gameplay</a>
+        <a class="btn" href="#gameplay" data-i18n="hero.watch">Watch gameplay</a>
         <a class="btn btn-ghost" href="#story" data-i18n="hero.discover">Discover the story</a>
       </div>
     </div>
     <div class="hud hud-left" data-i18n="hud.left">LAT 39.9526 N<br>LON 75.1652 W<br>FUNNEL: UNSTABLE</div>
     <div class="hud hud-right" data-i18n="hud.right">SUIT: DAMAGED<br>O2 71%<br>LIFE SIGNS: 1</div>
     <a class="scroll" href="#story" aria-label="Scroll down"><span></span></a>
+  </section>
+
+  <!-- ===================== GAMEPLAY ===================== -->
+  <!-- New episode: copy one <li>, add part-NN.mp4 / part-NN.webp / thumb-NN.webp. Next episode loads on its own and waits for Play. -->
+  <section class="section gameplay" id="gameplay">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow" data-i18n="gp.eyebrow">00 / Gameplay</p>
+        <h2 data-i18n="gp.title">The zone in motion</h2>
+        <p class="note" data-i18n="gp.note">13 episodes of raw in-game footage.</p>
+      </div>
+      <div class="player reveal">
+        <div class="main">
+          <div class="stage paused" id="gpStage">
+            <video id="gpVideo" controls playsinline preload="metadata" poster="assets/img/gameplay/part-01.webp" src="assets/video/gameplay/part-01.mp4"></video>
+            <button class="bigplay" id="gpBigPlay" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.6.6 0 0 0 .9.5l11-6.8a.6.6 0 0 0 0-1l-11-6.8a.6.6 0 0 0-.9.5z"/></svg></button>
+          </div>
+          <p class="now"><span data-i18n="gp.part">Part</span> <b id="gpNum">1</b> <i>/ 13</i></p>
+        </div>
+        <div class="side">
+        <ol class="playlist" id="gpList">
+        <li><button class="clip active" type="button" data-src="assets/video/gameplay/part-01.mp4" data-poster="assets/img/gameplay/part-01.webp">
+          <img src="assets/img/gameplay/thumb-01.webp" alt="" width="320" height="180" loading="lazy">
+          <span class="meta"><strong><span data-i18n="gp.part">Part</span> 1</strong><span>0:49</span></span>
+        </button></li>
+        <li><button class="clip" type="button" data-src="assets/video/gameplay/part-02.mp4" data-poster="assets/img/gameplay/part-02.webp">
+          <img src="assets/img/gameplay/thumb-02.webp" alt="" width="320" height="180" loading="lazy">
+          <span class="meta"><strong><span data-i18n="gp.part">Part</span> 2</strong><span>1:28</span></span>
+        </button></li>
+        <li><button class="clip" type="button" data-src="assets/video/gameplay/part-03.mp4" data-poster="assets/img/gameplay/part-03.webp">
+          <img src="assets/img/gameplay/thumb-03.webp" alt="" width="320" height="180" loading="lazy">
+          <span class="meta"><strong><span data-i18n="gp.part">Part</span> 3</strong><span>0:28</span></span>
+        </button></li>
+        <li><button class="clip" type="button" data-src="assets/video/gameplay/part-04.mp4" data-poster="assets/img/gameplay/part-04.webp">
+          <img src="assets/img/gameplay/thumb-04.webp" alt="" width="320" height="180" loading="lazy">
+          <span class="meta"><strong><span data-i18n="gp.part">Part</span> 4</strong><span>0:28</span></span>
+        </button></li>
+        <li><button class="clip" type="button" data-src="assets/video/gameplay/part-05.mp4" data-poster="assets/img/gameplay/part-05.webp">
+          <img src="assets/img/gameplay/thumb-05.webp" alt="" width="320" height="180" loading="lazy">
+          <span class="meta"><strong><span data-i18n="gp.part">Part</span> 5</strong><span>0:28</span></span>
+        </button></li>
+        <li><button class="clip" type="button" data-src="assets/video/gameplay/part-06.mp4" data-poster="assets/img/gameplay/part-06.webp">
+          <img src="assets/img/gameplay/thumb-06.webp" alt="" width="320" height="180" loading="lazy">
+          <span class="meta"><strong><span data-i18n="gp.part">Part</span> 6</strong><span>0:28</span></span>
+        </button></li>
+        <li><button class="clip" type="button" data-src="assets/video/gameplay/part-07.mp4" data-poster="assets/img/gameplay/part-07.webp">
+          <img src="assets/img/gameplay/thumb-07.webp" alt="" width="320" height="180" loading="lazy">
+          <span class="meta"><strong><span data-i18n="gp.part">Part</span> 7</strong><span>0:28</span></span>
+        </button></li>
+        <li><button class="clip" type="button" data-src="assets/video/gameplay/part-08.mp4" data-poster="assets/img/gameplay/part-08.webp">
+          <img src="assets/img/gameplay/thumb-08.webp" alt="" width="320" height="180" loading="lazy">
+          <span class="meta"><strong><span data-i18n="gp.part">Part</span> 8</strong><span>0:28</span></span>
+        </button></li>
+        <li><button class="clip" type="button" data-src="assets/video/gameplay/part-09.mp4" data-poster="assets/img/gameplay/part-09.webp">
+          <img src="assets/img/gameplay/thumb-09.webp" alt="" width="320" height="180" loading="lazy">
+          <span class="meta"><strong><span data-i18n="gp.part">Part</span> 9</strong><span>0:28</span></span>
+        </button></li>
+        <li><button class="clip" type="button" data-src="assets/video/gameplay/part-10.mp4" data-poster="assets/img/gameplay/part-10.webp">
+          <img src="assets/img/gameplay/thumb-10.webp" alt="" width="320" height="180" loading="lazy">
+          <span class="meta"><strong><span data-i18n="gp.part">Part</span> 10</strong><span>0:28</span></span>
+        </button></li>
+        <li><button class="clip" type="button" data-src="assets/video/gameplay/part-11.mp4" data-poster="assets/img/gameplay/part-11.webp">
+          <img src="assets/img/gameplay/thumb-11.webp" alt="" width="320" height="180" loading="lazy">
+          <span class="meta"><strong><span data-i18n="gp.part">Part</span> 11</strong><span>0:28</span></span>
+        </button></li>
+        <li><button class="clip" type="button" data-src="assets/video/gameplay/part-12.mp4" data-poster="assets/img/gameplay/part-12.webp">
+          <img src="assets/img/gameplay/thumb-12.webp" alt="" width="320" height="180" loading="lazy">
+          <span class="meta"><strong><span data-i18n="gp.part">Part</span> 12</strong><span>0:28</span></span>
+        </button></li>
+        <li><button class="clip" type="button" data-src="assets/video/gameplay/part-13.mp4" data-poster="assets/img/gameplay/part-13.webp">
+          <img src="assets/img/gameplay/thumb-13.webp" alt="" width="320" height="180" loading="lazy">
+          <span class="meta"><strong><span data-i18n="gp.part">Part</span> 13</strong><span>0:28</span></span>
+        </button></li>
+        </ol>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ===================== STORY ===================== -->
@@ -281,7 +358,7 @@
 
   <div class="lightbox" id="lightbox" hidden><img alt=""><button aria-label="Close">×</button></div>
 
-  <script src="js/i18n.js"></script>
-  <script src="js/main.js?v=2"></script>
+  <script src="js/i18n.js?v=3"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>
