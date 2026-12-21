@@ -142,6 +142,96 @@ function spin(t) {
 }
 if (!calm) requestAnimationFrame(spin);
 
+// Creatures marked data-fire burn in real time: flames are spawned from the silhouette of the frame that is on screen,
+// so they follow the body as it turns. Flames, a flickering glow, and sparks. Without motion only the steady glow stays.
+(() => {
+  const cv = document.createElement('canvas');
+  cv.className = 'fire';
+  cv.setAttribute('aria-hidden', 'true');
+  model.appendChild(cv);
+  const g = cv.getContext('2d');
+  // Soft flame blobs, white-hot to deep red, drawn once and stamped many times.
+  const tints = ['255,236,175', '255,165,45', '240,90,20', '170,30,10'].map(c => {
+    const b = document.createElement('canvas'); b.width = b.height = 64;
+    const x = b.getContext('2d'), r = x.createRadialGradient(32, 32, 0, 32, 32, 32);
+    r.addColorStop(0, 'rgba(' + c + ',1)'); r.addColorStop(0.35, 'rgba(' + c + ',0.55)'); r.addColorStop(1, 'rgba(' + c + ',0)');
+    x.fillStyle = r; x.fillRect(0, 0, 64, 64);
+    return b;
+  });
+  const masks = new Map(); // frame number -> flat [x, y, x, y ...] of body points, 0..1
+  const sheet = new Image();
+  let sheetSrc = '', on = false, seen = true, parts = [], carry = 0, t0 = 0;
+
+  function maskOf(i) {
+    if (masks.has(i)) return masks.get(i);
+    const o = document.createElement('canvas'); o.width = o.height = 100;
+    const x = o.getContext('2d', { willReadFrequently: true });
+    x.drawImage(sheet, (i % 6) * 400, Math.floor(i / 6) * 400, 400, 400, 0, 0, 100, 100);
+    const d = x.getImageData(0, 0, 100, 100).data, pts = [];
+    for (let p = 0; p < d.length; p += 4) if (d[p + 3] > 110) pts.push(((p / 4) % 100) / 100, Math.floor(p / 400) / 100);
+    masks.set(i, pts);
+    return pts;
+  }
+
+  function set(btn) {
+    const want = btn.hasAttribute('data-fire');
+    viewer.classList.toggle('burning', want);
+    if (!want) { on = false; parts = []; model.style.filter = ''; g.clearRect(0, 0, cv.width, cv.height); return; }
+    if (btn.dataset.sprite !== sheetSrc) { sheetSrc = btn.dataset.sprite; masks.clear(); sheet.src = sheetSrc; }
+    if (!on) { on = true; t0 = performance.now(); last2 = t0; requestAnimationFrame(tick); }
+  }
+
+  let last2 = 0;
+  function tick(now) {
+    if (!on) return;
+    requestAnimationFrame(tick);
+    const dt = Math.min((now - last2) / 1000, 0.05); last2 = now;
+    const t = (now - t0) / 1000;
+    // uneven flicker from a few sines, used for the glow and for how much fire is born
+    const f = 0.5 + 0.22 * Math.sin(t * 7.1) + 0.16 * Math.sin(t * 12.7 + 1.3) + 0.12 * Math.sin(t * 3.3 + 0.4);
+    viewer.style.setProperty('--fire', f.toFixed(3));
+    if (calm || !seen || !sheet.complete || !sheet.naturalWidth) return;
+    model.style.filter = 'brightness(' + (1.1 + f * 0.25).toFixed(2) + ') drop-shadow(0 0 ' + (14 + f * 18).toFixed(1) + 'px rgba(255,130,40,' + (0.6 + f * 0.3).toFixed(2) + '))';
+    const dpr = Math.min(devicePixelRatio || 1, 2), W = Math.round(model.clientWidth * dpr);
+    if (cv.width !== W) { cv.width = cv.height = W; }
+    const sc = W / 500;
+    // birth
+    const pts = maskOf(((Math.floor(angle) % 24) + 24) % 24);
+    carry += dt * (360 + f * 240);
+    for (; carry >= 1 && parts.length < 1100; carry--) {
+      if (!pts.length) break;
+      const k = (Math.random() * (pts.length / 2) | 0) * 2, spark = Math.random() < 0.07;
+      parts.push({
+        x: pts[k] * W, y: pts[k + 1] * W,
+        vx: (Math.random() - 0.5) * 26 * sc, vy: -(spark ? 90 + Math.random() * 90 : 50 + Math.random() * 90) * sc,
+        age: 0, life: spark ? 0.9 + Math.random() * 0.8 : 0.55 + Math.random() * 0.7,
+        s: (spark ? 3 + Math.random() * 3 : 11 + Math.random() * 16) * sc, ph: Math.random() * 6.28, spark
+      });
+    }
+    carry = Math.min(carry, 4);
+    g.clearRect(0, 0, W, W);
+    g.globalCompositeOperation = 'lighter';
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.age += dt;
+      const u = p.age / p.life;
+      if (u >= 1) { parts[i] = parts[parts.length - 1]; parts.pop(); continue; }
+      p.x += (p.vx + Math.sin(p.age * 7 + p.ph) * 16 * sc) * dt;
+      p.y += p.vy * dt;
+      const s = p.s * (p.spark ? 1 - u * 0.5 : 1.15 - u * 0.75) * 2;
+      g.globalAlpha = (p.spark ? 0.9 : 0.3) * Math.pow(1 - u, 0.9);
+      const hgt = p.spark ? s : s * 1.7; // flames stretch upward
+      g.drawImage(tints[p.spark ? 0 : (u < 0.12 ? 0 : u < 0.4 ? 1 : u < 0.75 ? 2 : 3)], p.x - s / 2, p.y - hgt * 0.65, s, hgt);
+    }
+    g.globalAlpha = 1;
+    g.globalCompositeOperation = 'source-over';
+  }
+
+  beasts.forEach(b => b.addEventListener('click', () => set(b)));
+  if ('IntersectionObserver' in window) new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(viewer);
+  set(document.querySelector('.beast.active'));
+})();
+
 // The mark of an unknown development: a living shape. Its lobes, its speed and its eye are drawn by chance, so it is never the same twice.
 (() => {
   const icon = document.getElementById('unknownIcon');
