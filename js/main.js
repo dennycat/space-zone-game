@@ -128,7 +128,7 @@ function select(btn) {
   const still = btn.dataset.still;
   viewer.classList.toggle('is-still', !!still);
   stillImg.hidden = !still;
-  if (still) stillImg.src = still;
+  if (still) { stillImg.src = still; stillImg.alt = btn.dataset.alt || ''; }
   document.querySelectorAll('.collage').forEach(c => { c.hidden = c.dataset.for !== btn.dataset.sprite; });
 }
 beasts.forEach(b => b.addEventListener('click', () => select(b)));

@@ -233,7 +233,7 @@ blockquote {
 .viewer .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .viewer.is-still { cursor: default; }
 .viewer.is-still .model, .viewer.is-still .viewer-hint { display: none; }
-@media (max-width: 1000px) { .viewer.is-still { aspect-ratio: 998 / 696; } }
+@media (max-width: 1000px) { .viewer.is-still { aspect-ratio: 4 / 3; } }
 .viewer-hint {
   position: absolute; bottom: 14px; left: 0; right: 0; text-align: center;
   font: 400 11px var(--font-mono); letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted);
