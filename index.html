@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400&family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=15">
+  <link rel="stylesheet" href="css/style.css?v=16">
 </head>
 <body>
   <canvas id="stars"></canvas>
@@ -220,10 +220,11 @@
       <div class="bestiary reveal">
         <div class="viewer" id="viewer">
           <div class="model" id="model"></div>
+          <img class="still" id="still" alt="A spider attacking the player: red threat warning on the HUD, burning wreck behind it" hidden>
           <span class="viewer-hint" data-i18n="bestiary.hint">⟵ drag to rotate ⟶</span>
         </div>
         <div class="beasts">
-          <button class="beast active" data-sprite="assets/img/bestiary/spiders.webp">
+          <button class="beast active" data-still="assets/img/bestiary/spiders-still.webp?v=1" data-sprite="assets/img/bestiary/spiders.webp">
             <span class="num">001</span>
             <span class="info"><strong data-i18n="b1.name">Spiders</strong><span data-i18n="b1.text">They travel in herds, nest in forests and wrap their prey in web. Lure a ghost to them and watch.</span></span>
             <span class="threat"><span data-i18n="threat">Threat</span> <b>■■■□□</b></span>
@@ -493,6 +494,6 @@
   <div class="lightbox" id="lightbox" hidden><img alt=""><button aria-label="Close">×</button></div>
 
   <script src="js/i18n.js?v=16"></script>
-  <script src="js/main.js?v=7"></script>
+  <script src="js/main.js?v=8"></script>
 </body>
 </html>

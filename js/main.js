@@ -115,6 +115,7 @@ if (!calm && !saveData) {
 const viewer = document.getElementById('viewer');
 const model = document.getElementById('model');
 const beasts = document.querySelectorAll('.beast');
+const stillImg = document.getElementById('still');
 let angle = 0, dragX = null, last = 0;
 function showFrame() {
   const i = ((Math.floor(angle) % 24) + 24) % 24;
@@ -123,6 +124,11 @@ function showFrame() {
 function select(btn) {
   beasts.forEach(b => b.classList.toggle('active', b === btn));
   model.style.backgroundImage = 'url(' + btn.dataset.sprite + ')';
+  // A creature with data-still shows one screenshot instead of the turntable.
+  const still = btn.dataset.still;
+  viewer.classList.toggle('is-still', !!still);
+  stillImg.hidden = !still;
+  if (still) stillImg.src = still;
   document.querySelectorAll('.collage').forEach(c => { c.hidden = c.dataset.for !== btn.dataset.sprite; });
 }
 beasts.forEach(b => b.addEventListener('click', () => select(b)));
