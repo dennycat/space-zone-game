@@ -324,6 +324,7 @@ if (!calm) requestAnimationFrame(spin);
   let index = 0;
   function show(i, play) {
     index = (i + clips.length) % clips.length;
+    stage.classList.remove('next');
     clips.forEach((c, n) => c.classList.toggle('active', n === index));
     const c = clips[index];
     video.poster = c.dataset.poster;
@@ -341,9 +342,12 @@ if (!calm) requestAnimationFrame(spin);
     else show(n, true);
   }));
   document.getElementById('gpBigPlay').addEventListener('click', () => video.play().catch(() => {}));
+  document.getElementById('gpNextLabel').addEventListener('click', () => video.play().catch(() => {}));
   const sync = () => stage.classList.toggle('paused', video.paused);
   ['play', 'playing', 'pause', 'emptied', 'loadstart'].forEach(e => video.addEventListener(e, sync));
-  video.addEventListener('ended', () => show(index + 1, false));
+  // After an episode ends the next one waits at its first frame; the Play button glows and says so.
+  video.addEventListener('ended', () => { show(index + 1, false); stage.classList.add('next'); });
+  video.addEventListener('play', () => stage.classList.remove('next'));
   sync();
 })();
 

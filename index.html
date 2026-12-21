@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400&family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=23">
+  <link rel="stylesheet" href="css/style.css?v=25">
 </head>
 <body>
   <canvas id="stars"></canvas>
@@ -83,6 +83,7 @@
           <div class="stage paused" id="gpStage">
             <video id="gpVideo" controls playsinline preload="metadata" poster="assets/img/gameplay/part-01.webp?v=4" src="assets/video/gameplay/part-01.mp4?v=4"></video>
             <button class="bigplay" id="gpBigPlay" type="button" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a.6.6 0 0 0 .9.5l11-6.8a.6.6 0 0 0 0-1l-11-6.8a.6.6 0 0 0-.9.5z"/></svg></button>
+            <span class="nextlabel" id="gpNextLabel" data-i18n="gp.next">PLAY NEXT VIDEO</span>
           </div>
           <p class="now"><span data-i18n="gp.part">Part</span> <b id="gpNum">1</b> <i>/ 14</i></p>
         </div>
@@ -245,7 +246,7 @@
             <span class="info"><strong data-i18n="b4.name">Burning Verity</strong><span data-i18n="b4.text">They wait in the windows of burning houses. Once they notice you, they come out on all fours.</span></span>
             <span class="threat"><span data-i18n="threat">Threat</span> <b>■■■■□</b></span>
           </button>
-          <button class="beast" data-sprite="assets/img/bestiary/black-verity.webp?v=2">
+          <button class="beast" data-still="assets/img/bestiary/black-verity-still.webp" data-alt="A dark figure covered in dark blood lunges at the player in a gloomy street, a code overlay on the HUD" data-sprite="assets/img/bestiary/black-verity.webp?v=2">
             <span class="num">005</span>
             <span class="info"><strong data-i18n="b5.name">Black Verity</strong><span data-i18n="b5.text">A hunter that scans the dark for you, builds its own weapons and does not give up.</span></span>
             <span class="threat"><span data-i18n="threat">Threat</span> <b>■■■■■</b></span>
@@ -466,7 +467,7 @@
 
   <div class="lightbox" id="lightbox" hidden><img alt=""><button aria-label="Close">×</button></div>
 
-  <script src="js/i18n.js?v=21"></script>
-  <script src="js/main.js?v=11"></script>
+  <script src="js/i18n.js?v=22"></script>
+  <script src="js/main.js?v=13"></script>
 </body>
 </html>
