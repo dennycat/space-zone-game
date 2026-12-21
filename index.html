@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400&family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/style.css?v=12">
 </head>
 <body>
   <canvas id="stars"></canvas>
@@ -272,6 +272,7 @@
         <button class="file-tab" role="tab" aria-selected="false" data-file="file1"><span class="n">001</span> <span data-i18n="an.tab">Anomaly</span></button>
         <button class="file-tab" role="tab" aria-selected="false" data-file="file2"><span class="n">002</span> <span data-i18n="df.tab">Top secret</span></button>
         <button class="file-tab" role="tab" aria-selected="false" data-file="file3"><span class="n">003</span> <span data-i18n="hs.tab">The House</span></button>
+        <button class="file-tab" role="tab" aria-selected="false" data-file="file4"><span class="n">004</span> <span data-i18n="rf.tab">Radar field</span></button>
       </div>
       <article class="dossier reveal" id="file0">
         <div class="dossier-shot">
@@ -369,6 +370,27 @@
           <blockquote data-i18n="hs.quote">Objective marker: “CLEAR THE HOUSE 18 m.” The distance is the only thing that ever changes.</blockquote>
         </div>
       </article>
+      <article class="dossier" id="file4" hidden>
+        <div class="dossier-shot multi one">
+          <figure><img src="assets/img/classified/radar-1.webp" width="1881" height="856" alt="A field of radar dishes with red beacons in the dunes, a figure standing on the right" loading="lazy"></figure>
+          <span class="dossier-stamp" data-i18n="rf.stamp">Contact pending</span>
+        </div>
+        <div class="dossier-body">
+          <p class="dossier-id" data-i18n="rf.id">FILE 004 · PLACE</p>
+          <h3 data-i18n="rf.name">The Radar Field</h3>
+          <p data-i18n="rf.p1">A field of huge radar dishes stands in the dunes, all of them turned to the sky, a red light burning on every mast. Someone built it to listen. It is not clear whether anyone still listens here, or what listens back.</p>
+          <p data-i18n="rf.p2">The mission here is to establish contact. But the field is not empty. Under the dishes there is a nest of spiders, and anomalies walk between the masts. The closer to the dishes, the more noise on the suit’s screen, until the picture starts to fall apart.</p>
+          <dl class="traits">
+            <dt data-i18n="rf.k1">Location</dt><dd data-i18n="rf.v1">Open dunes</dd>
+            <dt data-i18n="rf.k2">Structures</dt><dd data-i18n="rf.v2">Radar dishes with red beacons</dd>
+            <dt data-i18n="rf.k3">Mission</dt><dd class="red" data-i18n="rf.v3">Establish contact</dd>
+            <dt data-i18n="rf.k4">Residents</dt><dd data-i18n="rf.v4">A nest of spiders</dd>
+            <dt data-i18n="rf.k5">Anomalies</dt><dd class="red" data-i18n="rf.v5">Present</dd>
+            <dt data-i18n="rf.k6">Interference</dt><dd data-i18n="rf.v6">Strong. The HUD breaks up</dd>
+          </dl>
+          <blockquote data-i18n="rf.quote">Suit log: “SCANS 14.” Contact: not established.</blockquote>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -462,7 +484,7 @@
 
   <div class="lightbox" id="lightbox" hidden><img alt=""><button aria-label="Close">×</button></div>
 
-  <script src="js/i18n.js?v=9"></script>
+  <script src="js/i18n.js?v=10"></script>
   <script src="js/main.js?v=6"></script>
 </body>
 </html>

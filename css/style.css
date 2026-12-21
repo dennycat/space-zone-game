@@ -530,3 +530,6 @@ blockquote {
 .dossier-shot.four img { filter: brightness(0.95) contrast(1.05); }
 .dossier:hover .dossier-shot.four img { filter: brightness(1.2) contrast(1.05); }
 @media (max-width: 1000px) { .dossier-shot.four { aspect-ratio: 4 / 5; } }
+
+/* a file with a single wide screen */
+.dossier-shot.one { grid-template-columns: 1fr; grid-template-rows: 1fr; }
