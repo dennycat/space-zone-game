@@ -86,12 +86,29 @@ document.querySelectorAll('.shot img').forEach(img => {
 box.addEventListener('click', () => { box.hidden = true; });
 addEventListener('keydown', e => { if (e.key === 'Escape') box.hidden = true; });
 
-// Gameplay reel behind the hero, on desktop and phones. Skipped with reduced motion.
+// Gameplay reel behind the hero: plays the gallery episodes one after another and starts over after the last.
+// The first slot is a trimmed cut of Part 1 (data-src), the rest follow the gallery list. Skipped with reduced motion or Data Saver.
 const reel = document.getElementById('heroVideo');
-if (!calm) {
+const saveData = navigator.connection && navigator.connection.saveData;
+if (!calm && !saveData) {
+  const reelList = [reel.dataset.src, ...[...document.querySelectorAll('.clip')].slice(1).map(c => c.dataset.src)];
+  let reelAt = 0, warmedFor = -1;
+  const next = () => reelList[(reelAt + 1) % reelList.length];
+  const peek = document.createElement('video'); // quietly fetches the next episode so the switch is quick
+  peek.muted = true;
+  peek.preload = 'auto';
+  const play = () => { reel.src = reelList[reelAt]; reel.play().catch(() => {}); };
+  const advance = () => { reelAt = (reelAt + 1) % reelList.length; play(); };
   reel.addEventListener('playing', () => reel.classList.add('on'), { once: true });
-  reel.src = reel.dataset.src;
-  reel.play().catch(() => {});
+  reel.addEventListener('ended', advance);
+  reel.addEventListener('error', () => { if (reel.src) setTimeout(advance, 1000); }); // a missing file must not stall the reel
+  reel.addEventListener('timeupdate', () => {
+    if (warmedFor !== reelAt && reel.duration && reel.currentTime > reel.duration * 0.5) { warmedFor = reelAt; peek.src = next(); }
+  });
+  // Do not burn traffic while the hero is out of sight.
+  if ('IntersectionObserver' in window)
+    new IntersectionObserver(e => { if (!e[0].isIntersecting) reel.pause(); else if (reel.src) reel.play().catch(() => {}); }).observe(document.getElementById('top'));
+  play();
 }
 
 // Bestiary: each creature is a 6x4 sprite sheet with 24 frames of a full turn.
