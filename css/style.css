@@ -472,3 +472,14 @@ blockquote {
 .legal p { margin-bottom: 12px; }
 .legal a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .legal-page .nav .back { margin-left: 16px; }
+
+/* ---------- From the author: a short personal letter ---------- */
+.author { padding-block: clamp(48px, 7vw, 90px); }
+.letter {
+  max-width: 780px; margin-inline: auto; padding: clamp(24px, 4vw, 44px);
+  background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  box-shadow: 0 0 40px rgba(46, 168, 255, 0.08);
+}
+.letter h2 { font: 700 clamp(22px, 3.2vw, 32px) var(--font-title); color: #fff; margin: 4px 0 18px; }
+.letter p:not(.eyebrow):not(.signature) { margin-bottom: 14px; }
+.letter .signature { margin: 22px 0 0; text-align: right; font: 700 clamp(18px, 2.4vw, 24px) var(--font-title); letter-spacing: 0.08em; color: var(--accent); }

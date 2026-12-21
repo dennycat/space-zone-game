@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400&family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=6">
+  <link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
   <canvas id="stars"></canvas>
@@ -51,6 +51,22 @@
     <div class="hud hud-left" data-i18n="hud.left">LAT 39.9526 N<br>LON 75.1652 W<br>FUNNEL: UNSTABLE</div>
     <div class="hud hud-right" data-i18n="hud.right">SUIT: DAMAGED<br>O2 71%<br>LIFE SIGNS: 1</div>
     <a class="scroll" href="#story" aria-label="Scroll down"><span></span></a>
+  </section>
+
+  <!-- ===================== FROM THE AUTHOR ===================== -->
+  <!-- The letter text lives in js/i18n.js too (keys au.*). Edit both when you change it. -->
+  <section class="section author" id="author">
+    <div class="wrap">
+      <article class="letter reveal">
+        <p class="eyebrow" data-i18n="au.eyebrow">// From the author</p>
+        <h2 data-i18n="au.hello">Hello, dear friends!</h2>
+        <p data-i18n="au.p1">I am glad to welcome you to my portal, SPACE ZONE, where you will dive into a new world, another reality.</p>
+        <p data-i18n="au.p2">It began with an experiment, and a funnel that tore open in the sky. Now you have a desert that moves, creatures that hunt each other, and a world that has no plans to be kind to you. Here you will find the story, the arsenal, the bestiary and real in-game footage, everything I have managed to build so far.</p>
+        <p data-i18n="au.p3">The game is still in development, and everyone who looks in here is already part of this expedition. Watch the footage, meet those who hunt you, and if you are curious, follow the news at the bottom of the page. I will tell you about every step.</p>
+        <p data-i18n="au.p4">Thank you for being here. See you in the zone!</p>
+        <p class="signature">Kitsa Denys</p>
+      </article>
+    </div>
   </section>
 
   <!-- ===================== GAMEPLAY ===================== -->
@@ -363,7 +379,7 @@
 
   <div class="lightbox" id="lightbox" hidden><img alt=""><button aria-label="Close">×</button></div>
 
-  <script src="js/i18n.js?v=4"></script>
+  <script src="js/i18n.js?v=5"></script>
   <script src="js/main.js?v=4"></script>
 </body>
 </html>
