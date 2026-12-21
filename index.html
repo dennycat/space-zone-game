@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400&family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=22">
+  <link rel="stylesheet" href="css/style.css?v=23">
 </head>
 <body>
   <canvas id="stars"></canvas>
@@ -276,9 +276,8 @@
       <div class="files reveal" role="tablist">
         <button class="file-tab active" role="tab" aria-selected="true" data-file="file0"><span class="n">000</span> <span data-i18n="df.tab">Dark Entity</span></button>
         <button class="file-tab" role="tab" aria-selected="false" data-file="file1"><span class="n">001</span> <span data-i18n="an.tab">Anomaly</span></button>
-        <button class="file-tab" role="tab" aria-selected="false" data-file="file2"><span class="n">002</span> <span data-i18n="cl.name">Black Verity</span></button>
-        <button class="file-tab" role="tab" aria-selected="false" data-file="file3"><span class="n">003</span> <span data-i18n="hs.tab">The House</span></button>
-        <button class="file-tab" role="tab" aria-selected="false" data-file="file4"><span class="n">004</span> <span data-i18n="rf.tab">Radar field</span></button>
+        <button class="file-tab" role="tab" aria-selected="false" data-file="file3"><span class="n">002</span> <span data-i18n="hs.tab">Burning House</span></button>
+        <button class="file-tab" role="tab" aria-selected="false" data-file="file4"><span class="n">003</span> <span data-i18n="rf.tab">Radar field</span></button>
       </div>
       <article class="dossier reveal" id="file0">
         <div class="dossier-shot multi six">
@@ -327,31 +326,6 @@
           <blockquote data-i18n="an.quote">Suit log, last readable line: “I AM INSIDE YOUR SUIT.” Sender: not found.</blockquote>
         </div>
       </article>
-      <article class="dossier solo" id="file2" hidden>
-        <div class="dossier-body">
-          <div class="unknown">
-            <canvas id="unknownIcon" width="240" height="240" aria-hidden="true"></canvas>
-            <div>
-              <b data-i18n="cl.badge">Unknown development</b>
-              <span data-i18n="cl.badgeText">This mark means that we ourselves do not know how it will behave. It has no fixed shape. You will never see the same one twice.</span>
-            </div>
-          </div>
-          <p class="dossier-id" data-i18n="cl.id">FILE 002 · ENTITY</p>
-          <h3 data-i18n="cl.name">Black Verity</h3>
-          <p data-i18n="cl.p1">It is not an animal, not a ghost and not a legend. It is another form of life, from outside our world, and it does not yield to understanding. It lives its own life. It mutates. It evolves.</p>
-          <p data-i18n="cl.p2">We did not write its behaviour. That was handed over to a non-human intelligence, which develops it at its own discretion and does not ask us first. We can call it with a key. We can correct how it looks. Everything else belongs to it.</p>
-          <dl class="traits">
-            <dt data-i18n="cl.k1">Origin</dt><dd data-i18n="cl.v1">Outside the known world</dd>
-            <dt data-i18n="cl.k2">Anatomy</dt><dd data-i18n="cl.v2">Unstable. Limbs, jaws and eyes appear where it needs them</dd>
-            <dt data-i18n="cl.k3">Behaviour model</dt><dd data-i18n="cl.v3">Not found</dd>
-            <dt data-i18n="cl.k4">Predictability</dt><dd class="red" data-i18n="cl.v4">0%</dd>
-            <dt data-i18n="cl.k5">Mimicry</dt><dd data-i18n="cl.v5">Confirmed. It has worn the face of our own operator</dd>
-            <dt data-i18n="cl.k6">Under our control</dt><dd data-i18n="cl.v6">Appearance only</dd>
-            <dt data-i18n="cl.k7">Intent</dt><dd data-i18n="cl.v7"><i class="bar"></i></dd>
-          </dl>
-          <blockquote data-i18n="cl.quote">Crew note, last entry: “If you think you saw it at the edge of your vision, do not turn around to check. It remembers that you checked.”</blockquote>
-        </div>
-      </article>
       <article class="dossier" id="file3" hidden>
         <div class="dossier-shot multi">
           <figure class="top"><img src="assets/img/classified/house-1.webp" width="1128" height="608" alt="A two-storey house burning alone on the dunes, a burning figure standing nearby" loading="lazy"></figure>
@@ -360,7 +334,7 @@
           <span class="dossier-stamp" data-i18n="hs.stamp">Still burning</span>
         </div>
         <div class="dossier-body">
-          <p class="dossier-id" data-i18n="hs.id">FILE 003 · PLACE</p>
+          <p class="dossier-id" data-i18n="hs.id">FILE 002 · PLACE</p>
           <h3 data-i18n="hs.name">The House That Never Goes Out</h3>
           <p data-i18n="hs.p1">It stands alone on the dunes, and it burns. The fire does not seem to eat it: the walls, the columns and the windows are all still there. No one has seen the flames die down.</p>
           <p data-i18n="hs.p2">For the people of the expedition this is a fire. For what lives here, it is home. Burning Verity wait on the roof and in the windows, and bats circle in the smoke. Here they are in their own element, and they are at their strongest.</p>
@@ -380,7 +354,7 @@
           <span class="dossier-stamp" data-i18n="rf.stamp">Contact pending</span>
         </div>
         <div class="dossier-body">
-          <p class="dossier-id" data-i18n="rf.id">FILE 004 · PLACE</p>
+          <p class="dossier-id" data-i18n="rf.id">FILE 003 · PLACE</p>
           <h3 data-i18n="rf.name">The Radar Field</h3>
           <p data-i18n="rf.p1">A field of huge radar dishes stands in the dunes, all of them turned to the sky, a red light burning on every mast. Someone built it to listen. It is not clear whether anyone still listens here, or what listens back.</p>
           <p data-i18n="rf.p2">The mission here is to establish contact. But the field is not empty. Under the dishes there is a nest of spiders, and anomalies walk between the masts. The closer to the dishes, the more noise on the suit’s screen, until the picture starts to fall apart.</p>
@@ -425,13 +399,13 @@
     <div class="wrap">
       <div class="head reveal">
         <p class="eyebrow" data-i18n="devlog.eyebrow">05 / Devlog</p>
-        <h2 data-i18n="devlog.title">44 days in the zone</h2>
+        <h2 data-i18n="devlog.title">59 days in the zone</h2>
         <p class="note" data-i18n="devlog.note">How the world was built, day by day.</p>
       </div>
       <div class="stats reveal">
-        <div><b>44</b><span data-i18n="stat.days">days of work</span></div>
-        <div><b>130+</b><span data-i18n="stat.commits">commits</span></div>
-        <div><b>200+</b><span data-i18n="stat.hours">hours</span></div>
+        <div><b>59</b><span data-i18n="stat.days">days of work</span></div>
+        <div><b>160+</b><span data-i18n="stat.commits">commits</span></div>
+        <div><b>250+</b><span data-i18n="stat.hours">hours</span></div>
       </div>
       <!-- New entry = copy one <li> -->
       <ol class="log">
@@ -485,14 +459,14 @@
   </section>
 
   <footer class="footer">
-    <span>© 2026 SPACE ZONE</span>
+    <span>© 2026 KITSA DENYS · SPACE ZONE</span>
     <a href="privacy.html" data-i18n="legal.privacy">Privacy Policy</a>
     <span data-i18n="footer.end">// END OF TRANSMISSION</span>
   </footer>
 
   <div class="lightbox" id="lightbox" hidden><img alt=""><button aria-label="Close">×</button></div>
 
-  <script src="js/i18n.js?v=18"></script>
+  <script src="js/i18n.js?v=21"></script>
   <script src="js/main.js?v=11"></script>
 </body>
 </html>
