@@ -547,3 +547,7 @@ blockquote {
     radial-gradient(ellipse 55% 14% at 50% 86%, rgba(255, 90, 20, 0.35), transparent 70%);
   opacity: calc(0.5 + var(--fire, 0.5) * 0.5);
 }
+
+/* a wide shot across the whole media grid */
+.shot.full { grid-column: 1 / -1; min-height: 0; aspect-ratio: 21 / 9; }
+@media (max-width: 900px) { .shot.full { aspect-ratio: 16 / 9; } }
