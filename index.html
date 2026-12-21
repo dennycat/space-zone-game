@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400&family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=21">
+  <link rel="stylesheet" href="css/style.css?v=22">
 </head>
 <body>
   <canvas id="stars"></canvas>
@@ -274,9 +274,9 @@
       </div>
       <!-- Each file is one <article class="dossier"> with an id; add a button here and an article below to open a new file. -->
       <div class="files reveal" role="tablist">
-        <button class="file-tab active" role="tab" aria-selected="true" data-file="file0"><span class="n">000</span> <span data-i18n="cl.name">Black Verity</span></button>
+        <button class="file-tab active" role="tab" aria-selected="true" data-file="file0"><span class="n">000</span> <span data-i18n="df.tab">Dark Entity</span></button>
         <button class="file-tab" role="tab" aria-selected="false" data-file="file1"><span class="n">001</span> <span data-i18n="an.tab">Anomaly</span></button>
-        <button class="file-tab" role="tab" aria-selected="false" data-file="file2"><span class="n">002</span> <span data-i18n="df.tab">Top secret</span></button>
+        <button class="file-tab" role="tab" aria-selected="false" data-file="file2"><span class="n">002</span> <span data-i18n="cl.name">Black Verity</span></button>
         <button class="file-tab" role="tab" aria-selected="false" data-file="file3"><span class="n">003</span> <span data-i18n="hs.tab">The House</span></button>
         <button class="file-tab" role="tab" aria-selected="false" data-file="file4"><span class="n">004</span> <span data-i18n="rf.tab">Radar field</span></button>
       </div>
@@ -288,30 +288,20 @@
           <figure><img src="assets/img/classified/dark-2.webp" width="816" height="425" alt="The same figure on a dark slope under a compass ring, damaged recording" loading="lazy"></figure>
           <figure><img src="assets/img/classified/dark-3.webp" width="800" height="798" alt="A tall hooded body with red threads under black skin, lightning behind it, damaged recording" loading="lazy"></figure>
           <figure><img src="assets/img/classified/dark-4.webp" width="612" height="736" alt="A many-armed body with long claws, damaged recording" loading="lazy"></figure>
-          <span class="dossier-stamp" data-i18n="cl.stamp">Do not predict</span>
+          <span class="dossier-stamp" data-i18n="df.stamp">Corrupted footage</span>
         </div>
         <div class="dossier-body">
-          <div class="unknown">
-            <canvas id="unknownIcon" width="240" height="240" aria-hidden="true"></canvas>
-            <div>
-              <b data-i18n="cl.badge">Unknown development</b>
-              <span data-i18n="cl.badgeText">This mark means that we ourselves do not know how it will behave. It has no fixed shape. You will never see the same one twice.</span>
-            </div>
-          </div>
-          <p class="dossier-id" data-i18n="cl.id">FILE 000 · ENTITY</p>
-          <h3 data-i18n="cl.name">Black Verity</h3>
-          <p data-i18n="cl.p1">It is not an animal, not a ghost and not a legend. It is another form of life, from outside our world, and it does not yield to understanding. It lives its own life. It mutates. It evolves.</p>
-          <p data-i18n="cl.p2">We did not write its behaviour. That was handed over to a non-human intelligence, which develops it at its own discretion and does not ask us first. We can call it with a key. We can correct how it looks. Everything else belongs to it.</p>
+          <p class="dossier-id" data-i18n="df.id">FILE 000 · TOP SECRET</p>
+          <h3 data-i18n="df.name">Dark Entity</h3>
+          <p data-i18n="df.p1">You do not see it first. You read it in the noise: the picture tears, the colour drains, and then something stands where the desert was empty. Every recording of it arrives damaged.</p>
+          <p data-i18n="df.p2">This file holds the frames of its manifestation. Far away, it is a small figure circled by shards of blue glass. Closer, a tall, hooded body with red threads under black skin. Last, a body with more arms than it needs, and claws. No two recordings agree on its shape.</p>
           <dl class="traits">
-            <dt data-i18n="cl.k1">Origin</dt><dd data-i18n="cl.v1">Outside the known world</dd>
-            <dt data-i18n="cl.k2">Anatomy</dt><dd data-i18n="cl.v2">Unstable. Limbs, jaws and eyes appear where it needs them</dd>
-            <dt data-i18n="cl.k3">Behaviour model</dt><dd data-i18n="cl.v3">Not found</dd>
-            <dt data-i18n="cl.k4">Predictability</dt><dd class="red" data-i18n="cl.v4">0%</dd>
-            <dt data-i18n="cl.k5">Mimicry</dt><dd data-i18n="cl.v5">Confirmed. It has worn the face of our own operator</dd>
-            <dt data-i18n="cl.k6">Under our control</dt><dd data-i18n="cl.v6">Appearance only</dd>
-            <dt data-i18n="cl.k7">Intent</dt><dd data-i18n="cl.v7"><i class="bar"></i></dd>
+            <dt data-i18n="df.k1">Designation</dt><dd data-i18n="df.v1">Dark Entity</dd>
+            <dt data-i18n="df.k2">Forms recorded</dt><dd data-i18n="df.v2">Four. No two alike</dd>
+            <dt data-i18n="df.k3">Footage</dt><dd class="red" data-i18n="df.v3">Damaged in every frame</dd>
+            <dt data-i18n="df.k4">Access</dt><dd data-i18n="df.v4">Top secret</dd>
           </dl>
-          <blockquote data-i18n="cl.quote">Crew note, last entry: “If you think you saw it at the edge of your vision, do not turn around to check. It remembers that you checked.”</blockquote>
+          <blockquote data-i18n="df.quote">Archive note: “Do not trust the colours in these frames. Trust only that it was there.”</blockquote>
         </div>
       </article>
       <article class="dossier" id="file1" hidden>
@@ -339,17 +329,27 @@
       </article>
       <article class="dossier solo" id="file2" hidden>
         <div class="dossier-body">
-          <p class="dossier-id" data-i18n="df.id">FILE 002 · TOP SECRET</p>
-          <h3 data-i18n="df.name">Dark Entity</h3>
-          <p data-i18n="df.p1">You do not see it first. You read it in the noise: the picture tears, the colour drains, and then something stands where the desert was empty. Every recording of it arrives damaged.</p>
-          <p data-i18n="df.p2">Four frames of its manifestation are kept in file 000, Black Verity. Far away, it is a small figure circled by shards of blue glass. Closer, a tall, hooded body with red threads under black skin. Last, a body with more arms than it needs, and claws. No two recordings agree on its shape.</p>
+          <div class="unknown">
+            <canvas id="unknownIcon" width="240" height="240" aria-hidden="true"></canvas>
+            <div>
+              <b data-i18n="cl.badge">Unknown development</b>
+              <span data-i18n="cl.badgeText">This mark means that we ourselves do not know how it will behave. It has no fixed shape. You will never see the same one twice.</span>
+            </div>
+          </div>
+          <p class="dossier-id" data-i18n="cl.id">FILE 002 · ENTITY</p>
+          <h3 data-i18n="cl.name">Black Verity</h3>
+          <p data-i18n="cl.p1">It is not an animal, not a ghost and not a legend. It is another form of life, from outside our world, and it does not yield to understanding. It lives its own life. It mutates. It evolves.</p>
+          <p data-i18n="cl.p2">We did not write its behaviour. That was handed over to a non-human intelligence, which develops it at its own discretion and does not ask us first. We can call it with a key. We can correct how it looks. Everything else belongs to it.</p>
           <dl class="traits">
-            <dt data-i18n="df.k1">Designation</dt><dd data-i18n="df.v1">Dark Entity</dd>
-            <dt data-i18n="df.k2">Forms recorded</dt><dd data-i18n="df.v2">Four. No two alike</dd>
-            <dt data-i18n="df.k3">Footage</dt><dd class="red" data-i18n="df.v3">Damaged in every frame</dd>
-            <dt data-i18n="df.k4">Access</dt><dd data-i18n="df.v4">Top secret</dd>
+            <dt data-i18n="cl.k1">Origin</dt><dd data-i18n="cl.v1">Outside the known world</dd>
+            <dt data-i18n="cl.k2">Anatomy</dt><dd data-i18n="cl.v2">Unstable. Limbs, jaws and eyes appear where it needs them</dd>
+            <dt data-i18n="cl.k3">Behaviour model</dt><dd data-i18n="cl.v3">Not found</dd>
+            <dt data-i18n="cl.k4">Predictability</dt><dd class="red" data-i18n="cl.v4">0%</dd>
+            <dt data-i18n="cl.k5">Mimicry</dt><dd data-i18n="cl.v5">Confirmed. It has worn the face of our own operator</dd>
+            <dt data-i18n="cl.k6">Under our control</dt><dd data-i18n="cl.v6">Appearance only</dd>
+            <dt data-i18n="cl.k7">Intent</dt><dd data-i18n="cl.v7"><i class="bar"></i></dd>
           </dl>
-          <blockquote data-i18n="df.quote">Archive note: “Do not trust the colours in these frames. Trust only that it was there.”</blockquote>
+          <blockquote data-i18n="cl.quote">Crew note, last entry: “If you think you saw it at the edge of your vision, do not turn around to check. It remembers that you checked.”</blockquote>
         </div>
       </article>
       <article class="dossier" id="file3" hidden>
@@ -492,7 +492,7 @@
 
   <div class="lightbox" id="lightbox" hidden><img alt=""><button aria-label="Close">×</button></div>
 
-  <script src="js/i18n.js?v=17"></script>
+  <script src="js/i18n.js?v=18"></script>
   <script src="js/main.js?v=11"></script>
 </body>
 </html>
