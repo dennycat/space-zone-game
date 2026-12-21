@@ -76,7 +76,7 @@ if (!calm) requestAnimationFrame(draw);
 // Click a screenshot to see it full screen.
 const box = document.getElementById('lightbox');
 const boxImg = box.querySelector('img');
-document.querySelectorAll('.shot img').forEach(img => {
+document.querySelectorAll('.shot img, .collage img, .dossier-shot.multi img').forEach(img => {
   img.parentElement.addEventListener('click', () => {
     boxImg.src = img.src;
     boxImg.alt = img.alt;
@@ -123,6 +123,7 @@ function showFrame() {
 function select(btn) {
   beasts.forEach(b => b.classList.toggle('active', b === btn));
   model.style.backgroundImage = 'url(' + btn.dataset.sprite + ')';
+  document.querySelectorAll('.collage').forEach(c => { c.hidden = c.dataset.for !== btn.dataset.sprite; });
 }
 beasts.forEach(b => b.addEventListener('click', () => select(b)));
 select(beasts[0]);
@@ -234,4 +235,13 @@ if (!calm) requestAnimationFrame(spin);
   ['play', 'playing', 'pause', 'emptied', 'loadstart'].forEach(e => video.addEventListener(e, sync));
   video.addEventListener('ended', () => show(index + 1, false));
   sync();
+})();
+
+// Classified: tabs switch between the files.
+(() => {
+  const tabs = document.querySelectorAll('.file-tab');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(o => { o.classList.toggle('active', o === t); o.setAttribute('aria-selected', o === t); });
+    document.querySelectorAll('.classified .dossier').forEach(d => { d.hidden = d.id !== t.dataset.file; });
+  }));
 })();
