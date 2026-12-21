@@ -115,7 +115,7 @@ if (!calm && !saveData) {
 const viewer = document.getElementById('viewer');
 const model = document.getElementById('model');
 const beasts = document.querySelectorAll('.beast');
-const stillImg = document.getElementById('still');
+const stillImg = document.getElementById('still'), stillDots = document.getElementById('stillDots');
 let angle = 0, dragX = null, last = 0;
 function showFrame() {
   const i = ((Math.floor(angle) % 24) + 24) % 24;
@@ -128,7 +128,21 @@ function select(btn) {
   const still = btn.dataset.still;
   viewer.classList.toggle('is-still', !!still);
   stillImg.hidden = !still;
-  if (still) { stillImg.src = still; stillImg.alt = btn.dataset.alt || ''; }
+  const srcs = still ? still.split('|') : [], alts = (btn.dataset.alt || '').split('|');
+  const show = i => {
+    stillImg.src = srcs[i]; stillImg.alt = alts[i] || alts[0];
+    stillDots.querySelectorAll('button').forEach((d, k) => d.classList.toggle('on', k === i));
+  };
+  stillDots.replaceChildren();
+  stillDots.hidden = srcs.length < 2;
+  srcs.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.type = 'button'; d.setAttribute('aria-label', 'Screenshot ' + (i + 1));
+    d.addEventListener('pointerdown', e => e.stopPropagation());
+    d.addEventListener('click', () => show(i));
+    stillDots.appendChild(d);
+  });
+  if (still) show(0);
   document.querySelectorAll('.collage').forEach(c => { c.hidden = c.dataset.for !== btn.dataset.sprite; });
 }
 beasts.forEach(b => b.addEventListener('click', () => select(b)));
