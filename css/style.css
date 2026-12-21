@@ -533,3 +533,6 @@ blockquote {
 
 /* a file with a single wide screen */
 .dossier-shot.one { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+
+/* Story picture: the title sits above the image, on its own line */
+.frame-title { margin: 6px 4px 14px; font: 700 clamp(16px, 1.9vw, 22px) var(--font-title); letter-spacing: 0.12em; text-transform: uppercase; color: #fff; }
