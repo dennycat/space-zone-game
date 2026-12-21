@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;700;900&family=IBM+Plex+Mono:wght@400&family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=19">
+  <link rel="stylesheet" href="css/style.css?v=21">
 </head>
 <body>
   <canvas id="stars"></canvas>
@@ -281,8 +281,13 @@
         <button class="file-tab" role="tab" aria-selected="false" data-file="file4"><span class="n">004</span> <span data-i18n="rf.tab">Radar field</span></button>
       </div>
       <article class="dossier reveal" id="file0">
-        <div class="dossier-shot">
-          <img src="assets/img/classified-black-verity.webp?v=2" alt="Black Verity after mutation" loading="lazy">
+        <div class="dossier-shot multi six">
+          <figure class="top"><img src="assets/img/classified/black-verity-main.webp" width="1175" height="1115" alt="Black Verity stands on a dark plain: a tall body with many long limbs and white claws, damaged recording" loading="lazy"></figure>
+          <figure><img src="assets/img/classified-black-verity.webp?v=2" width="520" height="640" alt="Black Verity as a red outline on a dark background" loading="lazy"></figure>
+          <figure><img src="assets/img/classified/dark-1.webp" width="375" height="435" alt="A distant figure circled by shards of blue glass, damaged recording" loading="lazy"></figure>
+          <figure><img src="assets/img/classified/dark-2.webp" width="816" height="425" alt="The same figure on a dark slope under a compass ring, damaged recording" loading="lazy"></figure>
+          <figure><img src="assets/img/classified/dark-3.webp" width="800" height="798" alt="A tall hooded body with red threads under black skin, lightning behind it, damaged recording" loading="lazy"></figure>
+          <figure><img src="assets/img/classified/dark-4.webp" width="612" height="736" alt="A many-armed body with long claws, damaged recording" loading="lazy"></figure>
           <span class="dossier-stamp" data-i18n="cl.stamp">Do not predict</span>
         </div>
         <div class="dossier-body">
@@ -332,19 +337,12 @@
           <blockquote data-i18n="an.quote">Suit log, last readable line: “I AM INSIDE YOUR SUIT.” Sender: not found.</blockquote>
         </div>
       </article>
-      <article class="dossier" id="file2" hidden>
-        <div class="dossier-shot multi four">
-          <figure><img src="assets/img/classified/dark-1.webp" width="375" height="435" alt="A distant figure circled by shards of blue glass, damaged recording" loading="lazy"></figure>
-          <figure><img src="assets/img/classified/dark-2.webp" width="816" height="425" alt="The same figure on a dark slope under a compass ring, damaged recording" loading="lazy"></figure>
-          <figure><img src="assets/img/classified/dark-3.webp" width="800" height="798" alt="A tall hooded body with red threads under black skin, lightning behind it, damaged recording" loading="lazy"></figure>
-          <figure><img src="assets/img/classified/dark-4.webp" width="612" height="736" alt="A many-armed body with long claws, damaged recording" loading="lazy"></figure>
-          <span class="dossier-stamp" data-i18n="df.stamp">Corrupted footage</span>
-        </div>
+      <article class="dossier solo" id="file2" hidden>
         <div class="dossier-body">
           <p class="dossier-id" data-i18n="df.id">FILE 002 · TOP SECRET</p>
           <h3 data-i18n="df.name">Dark Entity</h3>
           <p data-i18n="df.p1">You do not see it first. You read it in the noise: the picture tears, the colour drains, and then something stands where the desert was empty. Every recording of it arrives damaged.</p>
-          <p data-i18n="df.p2">This file holds four frames of its manifestation. Far away, it is a small figure circled by shards of blue glass. Closer, a tall, hooded body with red threads under black skin. Last, a body with more arms than it needs, and claws. No two recordings agree on its shape.</p>
+          <p data-i18n="df.p2">Four frames of its manifestation are kept in file 000, Black Verity. Far away, it is a small figure circled by shards of blue glass. Closer, a tall, hooded body with red threads under black skin. Last, a body with more arms than it needs, and claws. No two recordings agree on its shape.</p>
           <dl class="traits">
             <dt data-i18n="df.k1">Designation</dt><dd data-i18n="df.v1">Dark Entity</dd>
             <dt data-i18n="df.k2">Forms recorded</dt><dd data-i18n="df.v2">Four. No two alike</dd>
@@ -494,7 +492,7 @@
 
   <div class="lightbox" id="lightbox" hidden><img alt=""><button aria-label="Close">×</button></div>
 
-  <script src="js/i18n.js?v=16"></script>
+  <script src="js/i18n.js?v=17"></script>
   <script src="js/main.js?v=11"></script>
 </body>
 </html>

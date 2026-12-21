@@ -559,3 +559,11 @@ blockquote {
 /* a wide shot across the whole media grid */
 .shot.full { grid-column: 1 / -1; min-height: 0; aspect-ratio: 21 / 9; }
 @media (max-width: 900px) { .shot.full { aspect-ratio: 16 / 9; } }
+
+/* Black Verity file: the main frame on top, five more below */
+.dossier-shot.six { grid-template-columns: 1fr 1fr; grid-template-rows: 2.2fr 1fr 1fr 1fr; }
+.dossier-shot.six figure:last-of-type { grid-column: span 2; }
+.dossier-shot.six img { filter: brightness(0.95) contrast(1.05); }
+@media (max-width: 1000px) { .dossier-shot.six { aspect-ratio: 3 / 5; } }
+/* a file without pictures */
+.dossier.solo { grid-template-columns: 1fr; }
